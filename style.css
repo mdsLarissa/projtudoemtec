@@ -1,0 +1,566 @@
+:root {
+    --primary: #007BFF;
+    --navy: #0f172a;
+    --white: #ffffff;
+    --light-blue: #f1f5f9;
+    --text-muted: #94a3b8;
+}
+
+* { margin: 0; padding: 0; box-sizing: border-box; font-family: 'Inter', sans-serif; }
+html { scroll-behavior: smooth; }
+
+/* ==========================================================================
+   NAVBAR & DROPDOWNS
+   ========================================================================== */
+.navbar {
+    display: flex; justify-content: space-between; align-items: center;
+    padding: 0 8%; height: 90px; position: fixed; width: 100%; top: 0; z-index: 1000;
+    background: transparent; transition: 0.4s ease;
+}
+
+.navbar.scrolled {
+    background: rgba(15, 23, 42, 0.98); height: 70px;
+    border-bottom: 2px solid var(--primary); backdrop-filter: blur(10px);
+}
+
+.logo-container { position: relative; display: flex; align-items: center; min-width: 200px; }
+
+.logo-text { color: white; font-weight: 800; font-size: 1.6rem; transition: 0.3s; opacity: 1; }
+.logo-text span { color: var(--primary); }
+
+.logo-img { 
+    height: 52px; 
+    opacity: 0; 
+    visibility: hidden; 
+    position: absolute; 
+    transition: 0.3s; 
+    margin-left: 31%; /* Mantendo seu ajuste de posição da logo */
+}
+
+.navbar.scrolled .logo-text { opacity: 0; visibility: hidden; }
+.navbar.scrolled .logo-img { opacity: 1; visibility: visible; }
+
+.nav-links { display: flex; list-style: none; gap: 15px; }
+.nav-item { position: relative; padding: 15px 0; }
+.nav-item a { color: white; text-decoration: none; font-weight: 600; font-size: 0.9rem; }
+
+/* Menu Dropdown com correção de permanência */
+.dropdown {
+    position: absolute; 
+    top: 85%; 
+    left: 0; 
+    background: white;
+    display: none; 
+    min-width: 210px; 
+    border-radius: 8px; 
+    box-shadow: 0 10px 20px rgba(0,0,0,0.2);
+    padding-top: 10px; 
+    z-index: 2000;
+}
+
+.dropdown li a { 
+    padding: 12px 20px; 
+    display: block; 
+    color: var(--navy); 
+    border-bottom: 1px solid #eee; 
+}
+
+.dropdown li a:hover { color: var(--primary); background: var(--light-blue); }
+.nav-item:hover .dropdown { display: block; }
+
+.nav-btn { background: var(--primary); padding: 10px 20px !important; border-radius: 5px; }
+
+/* ==========================================================================
+   HERO SECTION
+   ========================================================================== */
+.hero {
+    height: 100vh; 
+    background: linear-gradient(135deg, var(--navy) 0%, #1e293b 100%);
+    display: flex; align-items: center; justify-content: center; 
+    text-align: center; color: var(--white); padding: 0 20px;
+}
+
+.badge { 
+    background: rgba(0, 123, 255, 0.15); 
+    color: #38bdf8; padding: 6px 16px; 
+    border-radius: 20px; font-size: 0.75rem; 
+    font-weight: 700; margin-bottom: 20px; 
+    display: inline-block; 
+}
+
+.hero-content h1 { font-size: clamp(2.5rem, 6vw, 4rem); font-weight: 800; margin-bottom: 20px; line-height: 1.1; }
+.hero-content h1 span { color: var(--primary); }
+.hero-content p { font-size: 1.1rem; color: var(--text-muted); margin-bottom: 35px; line-height: 1.6; }
+
+.hero-btns { display: flex; gap: 15px; justify-content: center; }
+.cta-button { background: var(--primary); color: white; padding: 16px 32px; text-decoration: none; border-radius: 6px; font-weight: 700; display: inline-block; border: none; cursor: pointer; }
+.cta-outline { border: 2px solid rgba(255,255,255,0.2); color: white; padding: 16px 32px; text-decoration: none; border-radius: 6px; font-weight: 700; }
+/* Estilo Base para as animações */
+.cta-button, .cta-outline {
+    transition: all 0.3s cubic-bezier(0.4, 0, 0.2, 1); /* Transição suave */
+    position: relative;
+    overflow: hidden;
+}
+
+/* Botão FALE CONOSCO (Preenchido) */
+.cta-button:hover {
+    background-color: #0056b3; /* Escurece levemente o azul */
+    transform: translateY(-3px); /* Efeito de levitação */
+    box-shadow: 0 4px 12px rgba(0, 123, 255, 0.3); /* Sombra de profundidade */
+}
+
+.cta-button:active {
+    transform: translateY(-1px); /* Feedback de clique */
+}
+
+/* Botão NOSSOS SERVIÇOS (Outline) */
+.cta-outline:hover {
+    background-color: rgba(255, 255, 255, 0.1); /* Brilho sutil no fundo */
+    border-color: var(--white);
+    color: var(--white);
+    transform: translateY(-3px);
+    box-shadow: 0 4px 12px rgba(202, 202, 202, 0.3); /* Sombra de profundidade */
+}
+/* ==========================================================================
+   SEÇÕES GERAIS
+   ========================================================================== */
+
+
+.section-padding { padding: 100px 8%; }
+.container { max-width: 1200px; margin: auto; }
+.section-title { font-size: 2.2rem; color: var(--navy); margin-bottom: 50px; }
+
+
+/* --- CARROSSEL DE CLIENTES (INFINITO) --- */
+.clientes-slider { 
+    padding: 60px 0; 
+    background: white; 
+    overflow: hidden; 
+    border-bottom: 1px solid #eee; 
+}
+
+.logos-track { 
+    display: flex; 
+    gap: 100px; 
+    animation: scrollLogos 30s linear infinite; 
+    width: max-content;
+}
+
+.logo-item { 
+    font-size: 1.6rem; 
+    font-weight: 900; 
+    color: #cbd5e1; 
+    white-space: nowrap; 
+    letter-spacing: 2px;
+}
+
+@keyframes scrollLogos { 
+    0% { transform: translateX(0); } 
+    100% { transform: translateX(-50%); } 
+}
+
+/* --- FOOTER INTEGRADO --- */
+.footer {
+    background-color: var(--navy);
+    color: var(--white);
+    padding: 80px 8% 40px;
+    border-top: 3px solid var(--primary);
+}
+
+.footer-grid {
+    display: grid;
+    grid-template-columns: 2fr 1fr 1fr;
+    gap: 50px;
+    margin-bottom: 60px;
+}
+
+.footer-description {
+    color: var(--text-muted);
+    line-height: 1.6;
+    max-width: 300px;
+    margin-top: 20px;
+}
+
+.footer-col h4 {
+    font-size: 1.2rem;
+    margin-bottom: 25px;
+    position: relative;
+    padding-bottom: 10px;
+}
+
+.footer-col h4::after {
+    content: '';
+    position: absolute;
+    bottom: 0;
+    left: 0;
+    width: 30px;
+    height: 2px;
+    background-color: var(--primary);
+}
+
+.footer-links, .footer-info { list-style: none; }
+.footer-links li, .footer-info li { margin-bottom: 15px; color: var(--text-muted); }
+.footer-links a { color: var(--text-muted); text-decoration: none; transition: 0.3s; }
+.footer-links a:hover { color: var(--primary); padding-left: 8px; }
+
+.footer-bottom {
+    padding-top: 30px;
+    border-top: 1px solid rgba(255, 255, 255, 0.05);
+    text-align: center;
+    font-size: 0.85rem;
+    color: var(--text-muted);
+}
+
+
+
+
+
+/* ==========================================================================
+   CASES DE SUCESSO (CARROSSEL)
+   ========================================================================== */
+.carousel-main-container { display: flex; align-items: center; gap: 20px; }
+
+.nav-arrow {
+    background: var(--navy); color: white; border: 2px solid var(--primary);
+    width: 45px; height: 45px; border-radius: 50%; cursor: pointer; flex-shrink: 0;
+    display: flex; align-items: center; justify-content: center; font-size: 1.2rem; transition: 0.3s;
+}
+.nav-arrow:hover { background: var(--primary); }
+
+.projects-wrapper { overflow: hidden; width: 100%; }
+
+.projects-slider { 
+    display: flex; 
+    gap: 30px; 
+    transition: transform 0.6s cubic-bezier(0.4, 0, 0.2, 1); 
+}
+
+.project-card {
+    min-width: calc(50% - 15px); /* 15px é a metade do gap de 30px */
+    height: 300px;
+    position: relative;
+    border-radius: 12px;
+    overflow: hidden;
+    background: #000;
+}
+
+.project-card img { 
+    width: 100%; 
+    height: 100%; 
+    object-fit: cover; 
+    opacity: 0.7; 
+    transition: 0.5s ease;
+}
+
+/* Efeito Hover Glassmorphism */
+.project-overlay {
+    position: absolute; 
+    bottom: 0; 
+    width: 100%; 
+    padding: 25px;
+    background: rgba(15, 23, 42, 0.75); 
+    backdrop-filter: blur(10px); 
+    -webkit-backdrop-filter: blur(10px);
+    color: white;
+    transform: translateY(100%); 
+    transition: 0.4s cubic-bezier(0.4, 0, 0.2, 1);
+    border-top: 1px solid rgba(255, 255, 255, 0.1);
+}
+
+.project-card:hover .project-overlay { transform: translateY(0); }
+.project-card:hover img { transform: scale(1.1); opacity: 0.5; }
+
+/* ==========================================================================
+   CERTIFICAÇÕES TÉCNICAS (BLOCOS VERTICAIS)
+   ========================================================================== */
+.blue-bg { background-color: #f8fafc; }
+
+.cert-card-vertical {
+    min-width: calc(33.333% - 20px) !important; /* Mostra 3 por vez no desktop */
+    height: 400px !important;
+    background: white !important;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    padding: 40px;
+}
+
+.cert-card-vertical img {
+    width: 150px;
+    height: 150px;
+    object-fit: contain;
+    filter: grayscale(100%);
+    transition: 0.5s;
+}
+
+.cert-card-vertical:hover img {
+    filter: grayscale(0%);
+    transform: scale(0.9); /* Diminui o logo para dar destaque ao texto */
+}
+
+/* Glassmorphism Overlay (Reutilizando a classe dos projetos) */
+.glass-overlay {
+    background: rgba(15, 23, 42, 0.85) !important;
+    backdrop-filter: blur(12px);
+    -webkit-backdrop-filter: blur(12px);
+    display: flex;
+    flex-direction: column;
+    justify-content: center;
+    text-align: center;
+}
+
+.glass-overlay p {
+    font-size: 0.9rem;
+    line-height: 1.4;
+    margin-top: 10px;
+    color: var(--text-muted);
+}
+
+@media (max-width: 992px) {
+    .cert-card-vertical { min-width: calc(50% - 15px) !important; }
+}
+
+@media (max-width: 768px) {
+    .cert-card-vertical { min-width: 100% !important; }
+}
+
+/* ==========================================================================
+   RESPONSIVIDADE
+   ========================================================================== */
+@media (max-width: 768px) {
+    .project-card { min-width: 100%; }
+    .hero-content h1 { font-size: 2.5rem; }
+    .navbar { padding: 0 5%; }
+}
+
+/* --- ESTILIZAÇÃO DAS BOXES DE CONTATO --- */
+.contato-container-simple {
+    display: grid;
+    grid-template-columns: 1fr 1.2fr;
+    gap: 40px;
+    align-items: stretch;
+}
+
+/* Estilo Base dos Cards */
+.contato-card {
+    background: #ffffff;
+    border-radius: 16px;
+    border: 1px solid #e2e8f0;
+    box-shadow: 0 10px 25px -5px rgba(15, 23, 42, 0.08); /* Sombra suave navy */
+    overflow: hidden;
+    transition: transform 0.3s ease, box-shadow 0.3s ease;
+}
+
+.contato-card:hover {
+    box-shadow: 0 20px 30px -10px rgba(15, 23, 42, 0.15);
+}
+
+/* Formulário Interno */
+.form-card {
+    padding: 40px;
+}
+
+.input-group {
+    margin-bottom: 20px;
+    display: flex;
+    flex-direction: column;
+    gap: 8px;
+}
+
+.input-group label {
+    font-size: 0.85rem;
+    font-weight: 700;
+    color: var(--navy);
+    text-transform: uppercase;
+    letter-spacing: 0.5px;
+}
+
+.input-group input, 
+.input-group textarea {
+    width: 100%;
+    padding: 14px;
+    background: #f8fafc;
+    border: 1px solid #e2e8f0;
+    border-radius: 8px;
+    font-size: 0.95rem;
+    transition: all 0.3s ease;
+}
+
+/* Efeito de Foco Industrial */
+.input-group input:focus, 
+.input-group textarea:focus {
+    background: #ffffff;
+    border-color: var(--primary);
+    outline: none;
+    box-shadow: 0 0 0 4px rgba(0, 123, 255, 0.1);
+}
+
+.full-width {
+    width: 100%;
+    padding: 16px !important;
+    margin-top: 10px;
+    letter-spacing: 1px;
+}
+
+/* Mapa */
+.map-card iframe {
+    display: block;
+    min-height: 400px;
+}
+
+/* Responsividade */
+@media (max-width: 992px) {
+    .contato-container-simple {
+        grid-template-columns: 1fr;
+        gap: 30px;
+    }
+    
+    .form-card { padding: 30px; }
+}
+
+
+/* ==========================================================================
+   FOOTER
+   ========================================================================== */
+/* --- FOOTER COMPLETO --- */
+.footer {
+    background-color: #0f172a; /* Cor marinho do seu print */
+    color: #ffffff;
+    padding: 80px 8% 40px;
+    border-top: 3px solid var(--primary);
+}
+
+/* Grid para alinhar as 3 colunas lado a lado */
+.footer-grid {
+    display: grid;
+    grid-template-columns: 1.5fr 1fr 1.2fr; /* Coluna 1 levemente maior */
+    gap: 50px;
+    padding-bottom: 50px;
+}
+
+.footer-col {
+    display: flex;
+    flex-direction: column;
+}
+
+.footer-description {
+    color: #94a3b8;
+    line-height: 1.6;
+    margin: 20px 0;
+    font-size: 0.95rem;
+    max-width: 320px;
+}
+
+/* Títulos com a borda azul conforme sua imagem */
+.footer-col h4 {
+    font-size: 1.1rem;
+    font-weight: 800;
+    margin-bottom: 20px;
+    padding-bottom: 8px;
+    border-bottom: 2px solid var(--primary);
+    width: fit-content;
+}
+
+/* Estilização dos Links Rápidos */
+.footer-links {
+    list-style: none;
+}
+
+.footer-links li {
+    margin-bottom: 12px;
+}
+
+.footer-links a {
+    color: #94a3b8;
+    text-decoration: none;
+    transition: 0.3s;
+}
+
+.footer-links a:hover {
+    color: var(--primary);
+    padding-left: 5px;
+}
+
+/* Estilização da Info de Contato */
+.footer-info {
+    list-style: none;
+}
+
+.footer-info li {
+    color: #94a3b8;
+    margin-bottom: 15px;
+    font-size: 0.9rem;
+    display: flex;
+    align-items: center;
+    gap: 10px;
+}
+
+/* Botões das Redes Sociais em Imagem */
+.social-icons-wrapper {
+    display: flex;
+    gap: 12px;
+    margin-top: 10px;
+}
+
+.social-icon {
+    width: 40px;
+    height: 40px;
+    border: 0px solid rgba(255, 255, 255, 0.2);
+    border-radius: 6px; /* Formato levemente arredondado/quadrado */
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    transition: 0.3s ease;
+    scale: 2;
+    row-gap: 5px;
+}
+
+.social-icon img {
+    width: 20px;
+    height: 20px;
+    object-fit: contain;
+    filter: brightness(0) invert(1); /* Deixa os PNGs brancos */
+}
+
+.social-icon:hover {
+    background: var(--primary);
+    border-color: var(--primary);
+    transform: translateY(-3px);
+}
+
+/* Copyright Centralizado na Base */
+.footer-bottom {
+    text-align: center;
+    border-top: 1px solid rgba(255, 255, 255, 0.05);
+    padding-top: 30px;
+    color: #64748b;
+    font-size: 0.8rem;
+    line-height: 1.5;
+}
+
+/* Responsividade: Empilha em telas menores */
+@media (max-width: 992px) {
+    .footer-grid {
+        grid-template-columns: 1fr 1fr;
+    }
+}
+
+@media (max-width: 768px) {
+    .footer-grid {
+        grid-template-columns: 1fr;
+        text-align: center;
+    }
+    
+    .footer-col h4 {
+        margin: 0 auto 20px;
+    }
+
+    .social-icons-wrapper {
+        justify-content: center;
+    }
+
+    .footer-description {
+        margin: 20px auto;
+    }
+}
+
