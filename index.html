@@ -3,6 +3,7 @@
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <meta name="description" content="Tudo em Tec - Soluções em infraestrutura, elétrica e tecnologia.">
     <title>Tudo em Tec | Infraestrutura e Tecnologia</title>
     <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;600;800&display=swap" rel="stylesheet">
     <link rel="stylesheet" href="style.css">
@@ -15,7 +16,12 @@
             <div class="logo-text">TUDO EM <span>TEC</span></div>
             <img src="imgs/LOGO TIT.png" alt="Logo Tudo em Tec" class="logo-img">
         </div>
-        <nav>
+
+        <button class="menu-toggle" id="menuToggle" aria-label="Abrir menu" aria-expanded="false" aria-controls="mainNav">
+            <span></span><span></span><span></span>
+        </button>
+
+        <nav id="mainNav">
             <ul class="nav-links">
                 <li class="nav-item"><a href="#home">Home</a></li>
                 <li class="nav-item">
@@ -53,232 +59,160 @@
             </div>
         </section>
 
-        <!-- Carrossel de Clientes (Logo Track) -->
-<section class="clientes-slider">
-    <div class="logos-wrapper">
-        <div class="logos-track">
-            <div class="logo-item">TECHLOG</div>
-            <div class="logo-item">CONSTRUMAX</div>
-            <div class="logo-item">INFRA+</div>
-            <div class="logo-item">VOLT ENERGIA</div>
-            <div class="logo-item">GLOBAL DATA</div>
-            <div class="logo-item">NEXUS</div>
-            <!-- Duplicação para o efeito de loop infinito sem saltos -->
-            <div class="logo-item">TECHLOG</div>
-            <div class="logo-item">CONSTRUMAX</div>
-            <div class="logo-item">INFRA+</div>
-            <div class="logo-item">VOLT ENERGIA</div>
-            <div class="logo-item">GLOBAL DATA</div>
-            <div class="logo-item">NEXUS</div>
-        </div>
-    </div>
-</section>
+        <section class="clientes-slider">
+            <div class="logos-wrapper">
+                <div class="logos-track">
+                    <div class="logo-item">TECHLOG</div>
+                    <div class="logo-item">CONSTRUMAX</div>
+                    <div class="logo-item">INFRA+</div>
+                    <div class="logo-item">VOLT ENERGIA</div>
+                    <div class="logo-item">GLOBAL DATA</div>
+                    <div class="logo-item">NEXUS</div>
+                    <div class="logo-item">TECHLOG</div>
+                    <div class="logo-item">CONSTRUMAX</div>
+                    <div class="logo-item">INFRA+</div>
+                    <div class="logo-item">VOLT ENERGIA</div>
+                    <div class="logo-item">GLOBAL DATA</div>
+                    <div class="logo-item">NEXUS</div>
+                </div>
+            </div>
+        </section>
 
-        <!-- Seção Cases de Sucesso com os 6 Projetos -->
-<section class="section-padding white-bg" id="projetos">
-    <div class="container">
-        <h2 class="section-title">Cases de Sucesso</h2>
-        <div class="carousel-main-container">
-            <button id="prevBtn" class="nav-arrow">⟵</button>
-            <div class="projects-wrapper">
-                <div class="projects-slider" id="projectSlider">
-                    <div class="project-card">
-                        <img src="https://images.unsplash.com/photo-1558494949-ef010cbdcc4b?q=80&w=800">
-                        <div class="project-overlay">
-                            <h3>Data Center Alfa</h3>
-                            <p>Infraestrutura Crítica</p>
-                        </div>
+        <section class="stats-band">
+            <div class="container stats-grid" id="statsGrid"></div>
+        </section>
+
+        <section class="section-padding white-bg" id="projetos">
+            <div class="container">
+                <h2 class="section-title">Cases de Sucesso</h2>
+                <div class="carousel-main-container">
+                    <button id="prevBtn" class="nav-arrow" aria-label="Case anterior">⟵</button>
+                    <div class="projects-wrapper">
+                        <div class="projects-slider" id="projectSlider"></div>
                     </div>
-                    <div class="project-card">
-                        <img src="https://images.unsplash.com/photo-1544724569-5f546fd6f2b5?q=80&w=800">
-                        <div class="project-overlay">
-                            <h3>Parque Industrial Sul</h3>
-                            <p>Energia e Automação</p>
-                        </div>
+                    <button id="nextBtn" class="nav-arrow" aria-label="Próximo case">⟶</button>
+                </div>
+            </div>
+        </section>
+
+        <section class="section-padding blue-bg" id="certificacoes">
+            <div class="container">
+                <h2 class="section-title">Certificações Técnicas</h2>
+                <div class="carousel-main-container">
+                    <button id="prevBtnCert" class="nav-arrow" aria-label="Certificação anterior">⟵</button>
+                    <div class="projects-wrapper">
+                        <div class="projects-slider" id="certSlider"></div>
                     </div>
-                    <div class="project-card">
-                        <img src="https://images.unsplash.com/photo-1497366216548-37526070297c?q=80&w=800">
-                        <div class="project-overlay">
-                            <h3>Sede Corporativa</h3>
-                            <p>Rede e Alta Performance</p>
-                        </div>
+                    <button id="nextBtnCert" class="nav-arrow" aria-label="Próxima certificação">⟶</button>
+                </div>
+            </div>
+        </section>
+
+        <section class="section-padding white-bg" id="contato">
+            <div class="container">
+                <h2 class="section-title">Fale Conosco</h2>
+
+                <div class="contato-container-simple">
+                    <div class="contato-card form-card">
+                        <form id="contactForm">
+                            <div class="input-group">
+                                <label for="nome">Nome</label>
+                                <input type="text" id="nome" name="nome" placeholder="Seu nome completo" required>
+                            </div>
+                            <div class="input-group">
+                                <label for="email">E-mail</label>
+                                <input type="email" id="email" name="email" placeholder="exemplo@empresa.com.br" required>
+                            </div>
+                            <div class="input-group">
+                                <label for="mensagem">Mensagem</label>
+                                <textarea id="mensagem" name="mensagem" placeholder="Como podemos ajudar?" rows="4" required></textarea>
+                            </div>
+                            <button type="submit" class="cta-button full-width">ENVIAR MENSAGEM</button>
+                        </form>
                     </div>
-                    <div class="project-card">
-                        <img src="https://images.unsplash.com/photo-1581094794329-c8112a89af12?q=80&w=800">
-                        <div class="project-overlay">
-                            <h3>Usina Solar Delta</h3>
-                            <p>Energia Sustentável</p>
-                        </div>
-                    </div>
-                    <div class="project-card">
-                        <img src="https://images.unsplash.com/photo-1563986768609-322da13575f3?q=80&w=800">
-                        <div class="project-overlay">
-                            <h3>Shopping Center Leste</h3>
-                            <p>Manutenção Preventiva</p>
-                        </div>
-                    </div>
-                    <div class="project-card">
-                        <img src="https://images.unsplash.com/photo-1551836022-d5d88e9218df?q=80&w=800">
-                        <div class="project-overlay">
-                            <h3>Logística Global</h3>
-                            <p>Segurança Eletrônica</p>
-                        </div>
+
+                    <div class="contato-card map-card">
+                        <iframe src="https://www.google.com/maps/embed?pb=!1m18!1m12!1m3!1d29262.9326149484!2d-46.55610370413943!3d-23.537300773689235!2m3!1f0!2f0!3f0!3m2!1i1024!2i768!4f13.1!3m3!1m2!1s0x94ce5efad55f2ab9%3A0xd601c6e77f6f22f0!2sTudo%20em%20Tecnologia!5e0!3m2!1spt-BR!2sbr!4v1778275041089!5m2!1spt-BR!2sbr" width="600" height="450" style="border:0;" allowfullscreen="" loading="lazy" referrerpolicy="no-referrer-when-downgrade" title="Mapa de localização"></iframe>
                     </div>
                 </div>
             </div>
-            <button id="nextBtn" class="nav-arrow">⟶</button>
-        </div>
-    </div>
-</section>
+        </section>
+    </main>
 
-<!-- Seção Certificações Técnicas (Blocos Verticais) -->
-<section class="section-padding blue-bg" id="certificacoes">
-    <div class="container">
-        <h2 class="section-title">Certificações Técnicas</h2>
-        
-        <div class="carousel-main-container">
-            <button id="prevBtnCert" class="nav-arrow">⟵</button>
-
-            <div class="projects-wrapper">
-                <div class="projects-slider" id="certSlider">
-                    <!-- Certificação 1 -->
-                    <div class="project-card cert-card-vertical">
-                        <img src="https://cdn.worldvectorlogo.com/logos/iso-9001.svg" alt="ISO 9001">
-                        <div class="project-overlay glass-overlay">
-                            <h3>ISO 9001</h3>
-                            <p>Garante a padronização e excelência nos processos de gestão de qualidade da empresa.</p>
-                        </div>
-                    </div>
-
-                    <!-- Certificação 2 -->
-                    <div class="project-card cert-card-vertical">
-                        <img src="https://seeklogo.com/images/F/furukawa-logo-D370A7000B-seeklogo.com.png" alt="Furukawa">
-                        <div class="project-overlay glass-overlay">
-                            <h3>Furukawa</h3>
-                            <p>Certifica nossa expertise na instalação de redes de alto desempenho e cabeamento estruturado.</p>
-                        </div>
-                    </div>
-
-                    <!-- Certificação 3 -->
-                    <div class="project-card cert-card-vertical">
-                        <img src="https://upload.wikimedia.org/wikipedia/commons/a/ab/Logo_crea.png" alt="CREA">
-                        <div class="project-overlay glass-overlay">
-                            <h3>CREA</h3>
-                            <p>Registro profissional que habilita a execução e responsabilidade técnica em engenharia elétrica.</p>
-                        </div>
-                    </div>
-
-                    <!-- Certificação 4 (Nova) -->
-                    <div class="project-card cert-card-vertical">
-                        <img src="https://logodownload.org/wp-content/uploads/2014/10/intel-logo-1.png" alt="Intel">
-                        <div class="project-overlay glass-overlay">
-                            <h3>Intel Gold</h3>
-                            <p>Parceria estratégica para fornecimento de hardware de ponta em soluções de infraestrutura.</p>
-                        </div>
-                    </div>
-                </div>
-            </div>
-
-            <button id="nextBtnCert" class="nav-arrow">⟶</button>
-        </div>
-    </div>
-</section>
-
-<!-- Seção de Contato Estilizada -->
-<section class="section-padding white-bg" id="contato">
-    <div class="container">
-        <h2 class="section-title">Fale Conosco</h2>
-        
-        <div class="contato-container-simple">
-            <!-- Box do Formulário -->
-            <div class="contato-card form-card">
-                <form id="contactForm">
-                    <div class="input-group">
-                        <label>Nome</label>
-                        <input type="text" placeholder="Seu nome completo" required>
-                    </div>
-                    <div class="input-group">
-                        <label>E-mail</label>
-                        <input type="email" placeholder="exemplo@empresa.com.br" required>
-                    </div>
-                    <div class="input-group">
-                        <label>Mensagem</label>
-                        <textarea placeholder="Como podemos ajudar?" rows="4" required></textarea>
-                    </div>
-                    <button type="submit" class="cta-button full-width">ENVIAR MENSAGEM</button>
-                </form>
-            </div>
-
-            <!-- Box do Mapa -->
-            <div class="contato-card map-card">
-            <iframe src="https://www.google.com/maps/embed?pb=!1m18!1m12!1m3!1d29262.9326149484!2d-46.55610370413943!3d-23.537300773689235!2m3!1f0!2f0!3f0!3m2!1i1024!2i768!4f13.1!3m3!1m2!1s0x94ce5efad55f2ab9%3A0xd601c6e77f6f22f0!2sTudo%20em%20Tecnologia!5e0!3m2!1spt-BR!2sbr!4v1778275041089!5m2!1spt-BR!2sbr" width="600" height="450" style="border:0;" allowfullscreen="" loading="lazy" referrerpolicy="no-referrer-when-downgrade"></iframe>
-</div>
-            </div>
-        </div>
-    </div>
-</section>
-
-</main>
     <footer class="footer">
-    <div class="container">
-        <!-- Grid principal para manter as colunas lado a lado -->
-        <div class="footer-grid">
-            
-            <!-- Coluna 1: Branding e Redes Sociais -->
-            <div class="footer-col">
-                <div class="logo-text">TUDO EM <span>TEC</span></div>
-                <p class="footer-description">
-                    Soluções integradas em engenharia elétrica e tecnologia para o setor corporativo.
-                </p>
-                <div class="footer-social-section">
-                    <h4>Siga-nos</h4>
-                    <div class="social-icons-wrapper">
-                        <a href="#" class="social-icon" target="_blank">
-                            <img src="imgs/zap.png" alt="WhatsApp">
-                        </a>
-                        <a href="#" class="social-icon" target="_blank">
-                            <img src="imgs/linkedin.png" alt="LinkedIn">
-                        </a>
-                        <a href="#" class="social-icon" target="_blank">
-                            <img src="imgs/instagram.png" alt="Instagram">
-                        </a>
+        <div class="container">
+            <div class="footer-grid">
+
+                <div class="footer-col">
+                    <div class="logo-text">TUDO EM <span>TEC</span></div>
+                    <p class="footer-description">
+                        Soluções integradas em engenharia elétrica e tecnologia para o setor corporativo.
+                    </p>
+                    <div class="footer-social-section">
+                        <h4>Siga-nos</h4>
+                        <div class="social-icons-wrapper">
+                            <a href="#" class="social-icon" target="_blank" rel="noopener" aria-label="WhatsApp">
+                                <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                                    <path d="M12 3a9 9 0 0 0-7.8 13.5L3 21l4.6-1.2A9 9 0 1 0 12 3z"/>
+                                    <path d="M9 8.5c0 3.5 3 6.5 6.5 6.5l1-1.5-2-1-1 .8c-1-.4-2-1.3-2.4-2.4l.8-1-1-2L9 8.5z"/>
+                                </svg>
+                            </a>
+                            <a href="#" class="social-icon" target="_blank" rel="noopener" aria-label="LinkedIn">
+                                <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                                    <rect x="3" y="3" width="18" height="18" rx="3"/>
+                                    <path d="M8 10.5V16M8 7.5v.01M12 16v-5.5M12 12.5c0-1.4 1-2 2.2-2 1.5 0 2.3.9 2.3 2.4V16"/>
+                                </svg>
+                            </a>
+                            <a href="#" class="social-icon" target="_blank" rel="noopener" aria-label="Instagram">
+                                <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                                    <rect x="3" y="3" width="18" height="18" rx="5"/>
+                                    <circle cx="12" cy="12" r="4"/>
+                                    <circle cx="17.5" cy="6.5" r="0.6"/>
+                                </svg>
+                            </a>
+                        </div>
                     </div>
                 </div>
+
+                <div class="footer-col">
+                    <h4>Links Rápidos</h4>
+                    <ul class="footer-links">
+                        <li><a href="#home">Home</a></li>
+                        <li><a href="#">FAQ</a></li>
+                        <li><a href="#">LGPD</a></li>
+                        <li><a href="#">Política de Cookies</a></li>
+                        <li><a href="#">Política de Privacidade</a></li>
+                    </ul>
+                </div>
+
+                <div class="footer-col">
+                    <h4>Contato Técnico</h4>
+                    <ul class="footer-info">
+                        <li>📍 Av. Engenheiro Luís Carlos Berrini, 105 - SP</li>
+                        <li>📞 (11) 4003-TEC1 (8321)</li>
+                        <li>📞 (11) 98888-7777 (Plantão 24h)</li>
+                        <li>✉️ engenharia@tudoemtec.com.br</li>
+                        <li>✉️ comercial@tudoemtec.com.br</li>
+                    </ul>
+                </div>
+
             </div>
 
-            <!-- Coluna 2: Navegação -->
-            <div class="footer-col">
-                <h4>Links Rápidos</h4>
-                <ul class="footer-links">
-                    <li><a href="#home">Home</a></li>
-                    <li><a href="#">FAQ</a></li>
-                    <li><a href="#">LGPD</a></li>
-                    <li><a href="#">Política de Cookies</a></li>
-                    <li><a href="#">Política de Privacidade</a></li>
-                </ul>
+            <div class="footer-bottom">
+                <p>© 2026 Tudo em Tec - Engenharia e Tecnologia. Todos os direitos reservados.</p>
+                <p>Projeto fictício desenvolvido para fins de portfólio. Nomes, números e registros são demonstrativos.</p>
+                <p>Desenvolvido com precisão técnica por @larissamds.</p>
             </div>
-
-            <!-- Coluna 3: Contatos Oficiais -->
-            <div class="footer-col">
-                <h4>Contato Técnico</h4>
-                <ul class="footer-info">
-                    <li>📍 Av. Engenheiro Luís Carlos Berrini, 105 - SP</li>
-                    <li>📞 (11) 4003-TEC1 (8321)</li>
-                    <li>📞 (11) 98888-7777 (Plantão 24h)</li>
-                    <li>✉️ engenharia@tudoemtec.com.br</li>
-                    <li>✉️ comercial@tudoemtec.com.br</li>
-                </ul>
-            </div>
-
         </div>
+    </footer>
 
-        <!-- Copyright: Fora da grid para ficar sozinho na parte inferior -->
-        <div class="footer-bottom">
-            <p>© 2026 Tudo em Tec - Engenharia e Tecnologia. Todos os direitos reservados.</p>
-            <p>Desenvolvido com precisão técnica por @larissamds.</p>
+    <div class="modal" id="modal" aria-hidden="true" role="dialog" aria-modal="true">
+        <div class="modal-backdrop" data-close></div>
+        <div class="modal-panel" id="modalPanel" tabindex="-1">
+            <button class="modal-close" data-close aria-label="Fechar">✕</button>
+            <div id="modalContent"></div>
         </div>
     </div>
-</footer>
 
     <script src="site.js"></script>
 </body>
